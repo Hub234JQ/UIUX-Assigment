@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css"/>
+    <style>
+        body{
+            text-align: center;
+        }
+
+        #notification{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            border: solid rgb(245, 233, 233);
+            width: fit-content;
+            height: 500px;
+            margin: 40px auto;
+            padding: 10px 20px;
+            box-shadow: 0px 0px 4px rgba(0,0,0,0.5);
+            border-radius: 10px;
+            margin-bottom: 5px;
+            animation-name: fadeIn;
+            animation-duration:1s;
+        }
+        #tick{
+            color: white;
+            font-size: 70px;
+            text-align: center;
+            background-color: green;
+            border: solid;
+            width: 80px;
+            height:80px;
+            padding: 10px;
+            border-radius: 50%; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-color: rgba(68, 85, 7, 0);
+        }
+
+        #circleInner{
+            background-color: rgba(68, 85, 7, 0.295);
+            border-radius: 50%;
+            width: 130px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #circleOuter{
+            background-color: rgba(68, 85, 7, 0.1);
+            border-radius: 50%;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;  
+        }
+        h2{
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        #notif{
+            font-style: italic;
+            margin: 0px;
+        }
+        #done{
+            background-color: green;
+            color: white;
+            display: inline-block;
+            font-size: 1.2em;
+            text-align: center;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 30px;
+            margin-top: 40px;
+        }
+
+        #done:hover{
+            transform: translateY(-3px);
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+        }
+        
+        #seeResponse{
+            text-decoration: underline;
+            color: blue;
+            opacity: 0.6;
+            cursor: pointer;
+            margin: 0px;
+
+            opacity: 0;
+            animation-name:fadeIn;
+            animation-delay:0.3s;
+            animation-duration: 1s;
+            animation-fill-mode: forwards;
+        }
+        #seeResponse:hover{
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        #responseBox{
+            width: fit-content;
+            padding: 2px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin: 20px auto;
+            box-shadow: 0px 0px 3px rgba(0,0,0,0.5);
+            border-radius: 10px;
+        }
+        .box{
+            background-color: rgba(80,80,80,0.1);
+            width: 600px;
+            padding: 10px 5px;
+            margin: 10px auto;
+            text-align: left;
+            border-radius: 5px;
+            padding-left: 10px;
+        }
+
+        label{
+            display: block;
+            width:600px;
+            font-weight: 600;
+            font-size: large;
+            text-align: left;
+            
+        }
+
+        hr{
+            color: black;
+            width: 600px;
+        }
+
+        #responseTitle{
+            font-size: 30px;
+        }
+
+        .animationToAdd{
+            animation-name: fadeIn;
+            animation-duration: 1s;
+        }
+
+        @keyframes fadeIn{
+            0%{opacity: 0;transform: translateY(100px);}
+            100%{opacity:1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+  <div id="notification">
+    <div id="circleOuter">
+        <div id="circleInner">
+            <p id="tick">&#x2713;</p>
+        </div>
+    </div>
+        <h2>Submitted successfully</h2>
+        <p id="notif">Thank you for your request! We will follow up shortly.</p>
+        <a id="done" href="./index.html">Done</a>
+  </div>
+  <p id="seeResponse">See response</p>
+  <div id="showResponse"></div>
+
+  <script>
+    document.getElementById("seeResponse").addEventListener("click",responseDisplay)
+
+
+    function responseDisplay(){
+
+        var responseHolder = document.getElementById("showResponse")
+        var response = localStorage.getItem("submission")
+        response = JSON.parse(response)
+
+        if (response.formName === "Signup"){
+            var content = "<div id='responseBox'><h3 id='responseTitle'>Signup Response Form</h3>" + "<hr>" + 
+                "<label>Name: </label><div class='box'>" + response.name + "</div>" + 
+                "<label>year: </label><div class='box'>" + response.year + "</div>" +
+                "<label>Email: </label><div class='box'>" + response.email + "</div>" + 
+                "<label>phone: </label><div class='box'>" + response.phone + "</div>" + 
+                "<label>subgroup: </label><div class='box'>" + response.subgroup + "</div>" +
+                "<label>role: </label><div class='box'>" + response.role + "</div></div>" 
+        }
+
+        else{
+            var content = "<div id='responseBox'><h3 id='responseTitle'>Contact Us Form</h3>" + "<hr>" + 
+                "<label>Name: </label><div class='box'>" + response.name + "</div>" + 
+                "<label>Email: </label><div class='box'>" + response.email + "</div>" + 
+                "<label>Phone Number: </label><div class='box'>" + response.phone + "</div>" +
+                "<label>Reason for contact: </label><div class='box'>" + response.reason + "</div>" + 
+                "<label>Message: </label><div class='box'>" + response.message + "</div>" +
+                "<label>Contact method: </label><div class='box'>" + response.method + "</div></div>" 
+        }
+        responseHolder.innerHTML = content  
+        responseHolder.classList.add("animationToAdd")
+
+}
+        
+
+  </script>
+  <style>
+    #showresponse{
+        animation-name: fadeIn;
+        animation-duration: 1s;
+    }
+  </style>
+</body>
+</html>

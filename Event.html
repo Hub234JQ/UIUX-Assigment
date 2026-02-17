@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet" />
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.animate-on-scroll');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); 
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+  });
+    </script>
+    <style>
+        .mainImage{
+            background-image:url("./Img/1.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            height: 30vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #mainText{
+            color: white;
+            font-size: 80px;
+            font-weight: 700;
+
+            animation-name: fadeIn;
+            animation-duration: 1s;
+            animation-timing-function: ease-out;
+        }
+        
+
+        .eventDesc{
+            text-align: center;
+            margin:50px;
+            font-size: 20px;
+
+            opacity: 0;
+            animation-name: fadeIn;
+            animation-duration: 1s;
+            animation-delay: 0.5s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+
+        #eventHead{
+            font-weight: 700;
+            color:#004466;
+            font-size: 50px;
+
+            opacity:0;
+            animation-name: fadeIn;
+            animation-duration: 1s;
+            animation-delay: 0.5s;
+            animation-timing-function: ease-out;
+            animation-fill-mode: forwards;
+        }
+
+        #cardContainer{
+            display: inline-block;
+            margin:30px 100px;
+        }
+
+        .card{
+            margin-bottom: 40px;
+            transition: transform 0.3s ease-out;
+            height: 500px;
+        }
+
+        .card-body{
+          display: flex;
+          flex-direction: column;
+        }
+
+        .card-text{
+          flex-grow: 1;
+        }
+
+        .btn{
+          width:90px;
+          font-size: 13px;
+        }
+
+        #lastEvent{
+          margin: 40px auto;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0px 0px 3px rgba(0,0,0,0.3);
+        }
+
+        .card-title{
+            font-weight: bold;
+        }
+        .card:hover .card-title{
+            color:teal;
+        }
+
+
+        @keyframes fadeIn{
+            0%{opacity:0; transform: translateY(8px);}
+            100%{opacity:1; transform: translateY(0px)}
+        }
+
+        table{
+            width: 60vw;
+            border-radius: 5px;
+            box-shadow: 0px 0px 3px rgba(0,0,0,0.4);
+            overflow: hidden;
+            background-color: whitesmoke;
+            margin-bottom: 50px;
+
+        }
+
+        thead{
+            background-color: #004466;
+            color: white;
+        }
+
+
+        td, th{
+            text-align: left;
+            padding: 10px 10px;
+            border-bottom: 1px solid #ddd;
+
+        }
+
+        tr{
+            transition: box-shadow 0.3s ease-out;
+        }
+
+        tbody tr:hover{
+            cursor: pointer;
+            box-shadow: 0 0 7px rgba(0,0,0,0.5);
+        }
+
+        #eventHeader{
+          font-weight: bold;
+          color:#004466;
+          margin-bottom: 40px;
+          width: 60vw;
+        }
+
+        .card-img-top{
+          height: 300px;
+        }
+
+        .visible{
+          opacity: 100;
+          animation-name: animateAppear;
+          animation-duration: 1.5s;
+          animation-timing-function: ease-out;
+        }
+
+        @keyframes animateAppear{
+          0%{opacity: 0; transform: translateY(30px);}
+          100%{opacity: 100; transform: translateY(0);}
+        }
+        .animate-on-scroll{
+            opacity:0;
+            transition: transform 0.2s ease;
+        }
+        .animate-on-scroll.visible{
+          opacity: 100;
+          animation-name: animateAppear;
+          animation-duration: 1s;
+          animation-timing-function: ease-out;
+          animation-fill-mode: forwards;
+        }
+
+        #tableDiv{
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          
+        }
+
+
+    </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html">
+      <img src="./Img/logo.png" width="120px" class="rounded-logo">
+    </a>
+
+  <!-- HAMBURGER BUTTON -->
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+
+  <!-- NAV LINKS with ID -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="Event.html">Events</a></li>
+    <li><a href="Aboutus.html">About Us</a></li>
+    <li><a href="Contactus.html">Contact Us</a></li>
+    <li><a href="SignUp.html" class="Signup">Sign Up</a></li>
+  </ul>
+  </header>
+
+<!--Main Heading-->
+    <div class="mainImage">
+    <h2 id="mainText">Join The Fun!</h2>
+  </div>
+
+
+<!--Description-->
+  <h1 class="eventDesc" id="eventHead">Our events</h1>
+    <p class="eventDesc">
+      Our events are all about helping others, making new friends, and having fun. 
+      Whether it NDP, Purple Parade or CNY celebration. 
+      You will belong!
+    </p>
+<div id="cardContainer">
+<div class="row">
+  <!--Event1-->
+    <div class="col-md-4 animate-on-scroll">
+        <div class="card" style="width: 100%;">
+        <img src="./Img/2.png" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">Helping Grow Trees</h5>
+            <p class="card-text">Join us as we plant and nurture trees in local parks and neighborhoods, contributing to a greener and healthier environment for all.</p>
+            <a href="./eventpage/Event_Greenery.html" class="btn btn-primary">See details</a>
+        </div>
+        </div>
+    </div>
+<!--Event2-->
+    <div class="col-md-4 animate-on-scroll">
+        <div class="card" style="width: 100%;">
+        <img src="./Img/ndp/joakim.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title ">NDP Motivator Volunteer</h5>
+            <p class="card-text">Becoming a NDP Motivator in NDP celebration at Singapore Padang. For committed person!</p>
+            <a href="./eventpage/Event_NDP.html" class="btn btn-primary">See details</a>
+        </div>
+        </div>
+    </div>
+<!--Event3-->
+    <div class="col-md-4 animate-on-scroll">
+        <div class="card" style="width: 100%;">
+        <img src="./Img/purpleparade/group_pic.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">Purple Parade</h5>
+            <p class="card-text">Promoting inclusion and mental wellness through community celebration.</p>
+            <a href="./eventpage/Event_PurpleParade.html" class="btn btn-primary">See details</a>
+        </div>
+        </div>
+    </div>
+<!--Event4-->
+    <div class="col-md-4 animate-on-scroll">
+        <div class="card" style="width: 100%;">
+        <img src="./Img/chinese_new_year.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">Chinese New Year Drive</h5>
+            <p class="card-text">Distributing festive care packs and food to the needy.</p>
+            <a href="./eventpage/Event_Chinese_New_Year.html" class="btn btn-primary">See details</a>
+        </div>
+        </div>
+    </div>
+<!--Event5-->
+    <div class="col-md-4 animate-on-scroll">
+        <div class="card" style="width: 100%;">
+        <img src="./Img/beach.jpg" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">Beach Cleanup Day</h5>
+            <p class="card-text">Join us in removing litter and debris from our local beaches to protect marine life and keep our coastline beautiful.</p>
+            <a href="./eventpage/Event_Beach.html" class="btn btn-primary">See details</a>
+        </div>
+        </div>
+    </div>
+<!--Event6-->
+    <div class="col-md-4 animate-on-scroll">
+        <div class="card" style="width: 100%;">
+        <img src="./Img/4.png" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">Elderly Home Visits</h5>
+            <p class="card-text">Spending meaningful time with seniors, offering companionship and support through social activities.</p>
+            <a href="./eventpage/Event_Elderly.html" class="btn btn-primary">See details</a>
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<div id="tableDiv" class="animate-on-scroll">
+<h1 id="eventHeader">Event Schedule 2025</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Event</th>
+        <th>Location</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr onclick="window.location.href='Event.html#ndp';"  role="button">
+        <td>9 August 2025</td>
+        <td>NDP Motivator Volunteer</td>
+        <td>Padang</td>
+        <td>Becoming a NDP Motivator in NDP celebration at Singapore Padang.</td>
+      </tr>
+      <tr onclick="window.location.href='Event.html#purpleparade';" role="button">
+        <td>18 October 2025</td>
+        <td>Purple Parade</td>
+        <td>City Center Park</td>
+        <td>Promote inclusion and mental wellness through community celebration.</td>
+      </tr>
+      <tr onclick="window.location.href='Event.html#cny';" role="button">
+        <td>25 January 2025</td>
+        <td>Chinese New Year Festive Drive</td>
+        <td>Community Service Office</td>
+        <td>Distribute festive care packs and food to underprivileged families.</td>
+      </tr>
+      <tr onclick="window.location.href='Event.html#clean-up';" " role="button">
+        <td>12 March 2025</td>
+        <td>Community Clean-Up</td>
+        <td>SP Campus & Nearby Estates</td>
+        <td>Organizing regular clean-up sessions to promote a greener, cleaner environment.</td>
+      </tr>
+      <tr onclick="window.location.href='Event.html#elderly-visit';" role="button">
+        <td>10 August 2025</td>
+        <td>Elderly Home Visits</td>
+        <td>Local Elderly Homes</td>
+        <td>Spending meaningful time with seniors through companionship and activities.</td>
+      </tr>
+      <tr onclick="window.location.href='Event.html#study-buddies';" role="button">
+        <td>13 Sep 2025</td>
+        <td>Helping Green grow</td>
+        <td>Outdoor</td>
+        <td>No gardening experience? No problem! Our friendly facilitators will guide you step-by-step. All you need is enthusiasm, a love for the outdoors, and a desire to make a positive impact.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+    <footer>
+    <p>&copy; 2025 Community Service Club | All rights reserved</p>
+  </footer>
+
+  <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">↑</button>
+
+  <script src="./javascript/navigation.js"></script>
+</body>
+</html>

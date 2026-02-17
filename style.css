@@ -1,0 +1,176 @@
+/* ===================== Body ===================== */
+body {
+  font-family: sans-serif;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f9f6;
+  color: #2c3e50;
+}
+
+/* ===================== Navigation ===================== */
+.navbar {
+  background-color: #004466;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: wrap;
+  transition: transform 0.3s ease-in-out;
+}
+
+.rounded-logo {
+  border-radius: 10px;
+  height: 50px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  display: inline-block;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ffcc00;
+}
+
+.Signup {
+  background-color: transparent;
+  color: #ffcc00;
+  border: 2px solid #ffcc00;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.banner-text {
+  text-align: center;
+  font-family: 'Montserrat';
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* ===================== Mobile Responsiveness ===================== */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #004466;
+    flex-direction: column;
+    text-align: center;
+    display: none;
+    padding: 1rem 0;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-links li {
+    margin: 10px 0;
+  }
+
+  .nav-links a {
+    font-size: 20px;
+    padding: 5px 0;
+    display: block;
+  }
+
+  .nav-links.show {
+    display: flex;
+    animation: slideDown 0.3s ease forwards;
+  }
+}
+
+/* ===================== Scroll To Top Button ===================== */
+#scrollTopBtn {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+  width: 45px;
+  height: 45px;
+  background-color: #004466;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#scrollTopBtn:hover {
+  background-color: #006688;
+  transform: translateY(-5px);
+}
+
+/* ===================== Footer ===================== */
+footer {
+  background-color: #004466;
+  color: white;
+  text-align: center;
+  padding: 1rem 0;
+  width: 100%;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+/* ===================== Animations ===================== */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

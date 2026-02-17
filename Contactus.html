@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Community Service Club - Contact Us</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+
+      #container{
+        display: flex;
+        flex:1;
+      }
+      .box{
+        flex: 1;
+      }
+
+      #rightBox{
+        justify-content: center;
+        display: flex;
+        flex-direction: column;
+        margin-right: 15px;
+
+
+        animation-name:fadeEnter;
+        animation-duration:1s;
+        animation-timing-function: ease-out;
+      }
+      
+      #imageMessage{
+        width: 200px;
+      }
+
+      form{
+        display: block;
+        height: fit-content;
+      }
+
+      form *{
+        margin-bottom: 20px;
+      }
+
+      input[type=tel], input[type="text"], input[type="email"]{
+        height: 40px;
+        width: 650px;
+        padding-left: 10px;
+        font-size: 17px;
+      }
+
+      label{
+        font-size: 20px;
+      }
+
+      select{
+        height: 50px;
+        width: 490px;
+        font-size: 17px;
+        padding-left:5px
+      }
+
+      textarea{
+        width:660px;
+        height: 100px;
+        font-size: 15px;
+        padding-left: 10px;
+      }
+      .inputgrp{
+        display: flex;
+        margin: 0px;
+        flex-direction: row;
+      }
+      
+      input[type="radio"] + label{
+        font-size: 18px;
+      }
+
+      input[type="radio"]:checked + label{
+        color: blue;
+      }
+
+      #leftBox{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 90px;
+        
+        text-align: left;
+
+        animation-name: slideEnter;
+        animation-duration:1s;
+        
+      }
+
+      #descTitle{
+        font-size: 30px;
+        font-weight: 600;
+        margin: 0px;
+      }
+      #descPara{
+        font-size: 20px;
+        padding-right: 90px;
+      }
+
+      
+      
+      input[type="submit"]{
+    display: inline-block;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    margin: 2px;
+    border-color: rgba(0, 0, 0, 0);
+  }
+  input[type="submit"]:hover{
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  @keyframes slideEnter{
+    0%{opacity: 0; transform:translateY(100px)};
+    100%{opacity:1; transform:translateY(0)}
+  }
+
+  @keyframes fadeEnter{
+    0%{opacity: 0; transform:translateX(10px)};
+    100%{opacity:1; transform:translateX(0)}
+  }
+
+    </style>
+</head>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html">
+      <img src="./Img/logo.png" width="120px" class="rounded-logo">
+    </a>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Event.html">Events</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="Contactus.html">Contact Us</a></li>
+      <li><a href="SignUp.html" class="Signup">Sign Up</a></li>
+    </ul>
+  </header>
+  
+  <div id="container">
+    <div class="box" id="leftBox">
+      <p id="descTitle">We are here to help!</p>
+      <p id="descPara">Whether you have questions, feedback or want to get involved with our community service activities, please don't hesitate to reach out. We will reply to you as soon as possible</p>
+    </div>
+
+    <div class="box" id="rightBox">
+      <form id="myform">
+      <h1>Contact Us</h1>
+      <input type="text" name="name" id="name" placeholder="Name" required><br>
+      <input type="email" name="email" id="email" placeholder="Email" required><br>
+      <input type="tel" name="phone" id="phone" placeholder="Phone number" required><br>
+
+      <label for="contactReason">Reason for contact: </label>
+      <select id="contactReason" name="contactReason">
+        <option value="General Inquiry">General inquiry</option>
+        <option value="Event information">Event information</option>
+        <option value="Feedback or Suggestions">Feedback or Suggestions</option>
+        <option value="Report an issue">Report an issue</option>
+      </select><br>
+
+      <textarea id="otherMessage" name="otherMessage" placeholder="Message/Questions" style="resize: none;" required></textarea><br>
+
+      <label>Preferred Contact Method</label><br>
+      <input type="radio" value="Phone" name="prefer" required><label for="phone">Phone</label>
+      <input type="radio" value="Email" name="prefer"><label for="email">Email</label>
+      <br>
+      <input type="submit">
+    </form>
+    </div>
+  </div>
+
+  <footer>
+  <p>&copy; 2025 Community Service Club | All rights reserved</p>
+  </footer>
+  <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">↑</button>
+  <script src="navigation.js"></script>
+  <script>
+    var form = document.getElementById("myform")
+    form.addEventListener("submit", e=>{
+      e.preventDefault()
+
+      var data = {
+        formName:"Contact",
+        name:form.name.value,
+        email:form.email.value,
+        phone:form.phone.value,
+        reason:form.contactReason.value,
+        message:form.otherMessage.value,
+        method:form.prefer.value
+      }
+
+      localStorage.setItem("submission",JSON.stringify(data))
+      window.location.href="submit.html"
+    }
+  )
+
+  </script>
+  <script src="./javascript/navigation.js"></script>
+</body>
+</html>

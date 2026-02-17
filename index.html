@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Community Service Club - Home</title>
+
+  <!-- External Stylesheets -->
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+  /* Remove underline from all anchor tags */
+    a {
+      text-decoration: none;
+    }
+
+  /* Banner */
+    .banner {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("./Img/banner.jpg");
+      background-position: center;
+      background-size: cover;
+    }
+
+  /* Titles: 3 section */
+    .title {
+      text-align: center;
+      margin: 3rem;
+    }
+
+/* ===================== Event ===================== */
+  /* Container for feature event box */
+    .event-container {
+      display: flex; /*row: left to right*/
+      justify-content: center; /*Content: center*/
+      flex-wrap: wrap;
+      gap: 1.5rem; /* beside box */
+      padding: 1.5rem; /* top and bottom */
+    }
+  /* Individual box */
+    .event_box {
+      width: 300px;
+      text-align: center;
+      border-radius: 14px;
+      padding: 1.5rem;
+      color: black;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease; /* Animation */
+    }
+  /* hover effect */
+    .event_box:hover {
+      transform: translateY(-5px);
+      color: teal;
+    }
+  /* image */
+    .event_box img {
+      width: 100%;
+      border-radius: 14px;
+    }
+  /* Title */
+    .event_box h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 15px;
+    }
+  /* Description */
+    .event_box p {
+      font-size: 1rem;
+      color: black;
+      font-weight: 400;
+      margin-top: 20px;
+    }
+  /* Button */
+    .Button {
+      background-color: #004466;
+      color: white;
+      font-weight: bold;
+      padding: 1rem 2rem;
+      font-size: 14px;
+      border: #004466;
+      border-radius: 8px;
+      display: inline-block;
+    }
+  /* hover effect */
+    .Button:hover {
+      background-color: #0088aa;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px #0088aa;
+      transition: transform 0.2s ease; /* Animation */
+    }
+
+/* ===================== Mobile responsiveness: Event_Box ===================== */
+    @media (max-width: 768px) {
+      .event_box {
+        width: 70%;
+      }
+    }
+
+/* ===================== Volunteer ===================== */
+    /* Container for volunteer steps using flexbox */
+    .volunteer-container {
+      display: flex; /*row: left to right*/
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    /* Individual volunteer step styling */
+    .volunteer_step {
+      padding: 1.5rem;
+      border-radius: 14px;
+      width: 350px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+/* ===================== Get Involved ===================== */
+  /* Boxes container */
+    .involve_box {
+      max-width: 350px; /* For mobile size */
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+    }
+  /* Icon */
+    .involve_box img {
+      width: 100px;
+      margin-bottom: 1.5rem;
+    }
+  /* title, description */
+    .involve_box h4 {
+      font-weight: bold;
+    }
+    .involve_box p {
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+<!-- Navbar -->
+  <header class="navbar">
+    <!--Logo -->
+    <a href="index.html"><img src="./Img/logo.png" width="120px" class="rounded-logo" alt="Community Service Club Logo"></a>
+    <!-- Invisible: Hamburger menu -->
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Event.html">Events</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="Contactus.html">Contact Us</a></li>
+      <li><a href="SignUp.html" class="Signup">Sign Up</a></li>
+    </ul>
+  </header>
+  
+<!-- Banner -->
+  <div class="banner" style="color: white; padding: 5rem; text-align: center;">
+      <h2 style="font-size: 50px; font-weight: bold;">Welcome to the CCS</h2>
+      <p style="font-size: 18px; max-width: 600px; margin: 0 auto;">
+        We are a group of students passionate about making a positive impact in our community through service, volunteerism, and outreach programs.
+      </p>
+  </div>
+
+<!-- Featured Event -->
+  <h2 class="title">Feature Event</h2>
+<!-- Events box -->
+  <div class="event-container"> 
+  <!-- Event 1: NDP -->
+    <a href="./eventpage/Event_NDP.html" class="event_box" style="background-color: #ffe0e0;">
+      <img src="./Img/ndp/joakim.jpg" alt="NDP Motivator"/>
+      <h3>NDP Motivator Volunteer</h3>
+      <p>Becoming a NDP Motivator in NDP celebration at Singapore Padang. For committed person!</p>
+    </a>
+  <!-- Event 2: Purple Parade -->
+    <a href="./eventpage/Event_PurpleParade.html" class="event_box" style="background-color: #e0e0ff;">
+      <img src="./Img/purpleparade/group_pic.jpg" alt="Purple Parade"/>
+      <h3>Purple Parade</h3>
+      <p>Promoting inclusion and mental wellness through community celebration.</p>
+    </a>
+  <!-- Event 3 -->
+    <a href="./eventpage/Event_Chinese_New_Year.html" class="event_box" style="background-color: #fff7e0;">
+      <img src="./Img/chinese_new_year.jpg" alt="CNY Drive"/>
+      <h3>Chinese New Year Drive</h3>
+      <p>Distributing festive care packs and food to the needy.</p>
+    </a>
+  </div>
+<!-- Button: Event Page -->
+  <div style="text-align: center;">
+    <a href="Event.html"><button class="Button">View Upcoming Events &rarr;</button></a>
+  </div>
+
+
+<!-- Volunteer Guide -->
+  <h2 class="title">How to Start Volunteering</h2>
+<!-- box -->
+  <div class="volunteer-container">
+  <!-- Step 1 -->
+    <div class="volunteer_step" style="background-color: #d0f0c0;">
+      <h3>Step 1</h3>
+      <p>Contact us by providing your school email, and your interest on the <a href="Contactus.html">Contact Us</a> page.</p>
+    </div>
+  <!-- Step 2 -->
+    <div class="volunteer_step" style="background-color: #c0d4f0;">
+      <h3>Step 2</h3>
+      <p>We will add you to the official CCS WhatsApp group chat.</p>
+    </div>
+  <!-- Step 3 -->
+    <div class="volunteer_step" style="background-color: #f0d0d0;">
+      <h3>Step 3</h3>
+      <p>Watch for upcoming events and get involved by signing up online or through WhatsApp.</p>
+    </div>
+  </div>
+
+  <!-- Get Involved Section -->
+  <h2 class="title">How would you like to contribute to the community?</h2>
+  <div class="container">
+    <div class="row justify-content-center">
+
+      <!-- Volunteer -->
+      <div class="col-12 col-sm-6 col-md-5 col-lg-3 mb-4 d-flex justify-content-center">
+        <div class="involve_box" style="background-color: #ffe0e0;">
+          <img src="./Img/icon/volunteer.png" alt="Volunteer">
+          <h4>Volunteer</h4>
+          <p>Join hands with fellow students to support meaningful causes, lend your time, and make a positive impact.</p>
+          <a href="SignUp.html" class="Button">Start Volunteering</a>
+        </div>
+      </div>
+
+      <!-- Student Leader -->
+      <div class="col-12 col-sm-6 col-md-5 col-lg-3 mb-4 d-flex justify-content-center">
+        <div class="involve_box" style="background-color: #e0f7fa;">
+          <img src="./Img/icon/student_leader.png" alt="Student Leader">
+          <h4>Student Leader</h4>
+          <p>Take initiative, lead projects, and inspire others by driving community-focused initiatives within the club.</p>
+          <a href="Contactus.html" class="Button">Lead a Project</a>
+        </div>
+      </div>
+
+      <!-- Community Partner -->
+      <div class="col-12 col-sm-6 col-md-5 col-lg-3 mb-4 d-flex justify-content-center">
+        <div class="involve_box" style="background-color: #fff3e0;">
+          <img src="./Img/icon/partners.png" alt="Community Partner" >
+          <h4>Community Partner</h4>
+          <p>Collaborate with us to create opportunities that benefit the community and promote social good.</p>
+          <a href="Contactus.html" class="Button">Partner With Us</a>
+        </div>
+      </div>
+
+      <!-- Supporter -->
+      <div class="col-12 col-sm-6 col-md-5 col-lg-3 mb-4 d-flex justify-content-center">
+        <div class="involve_box" style="background-color: #f3e5f5;">
+          <img src="./Img/icon/donation.png" alt="Supporter">
+          <h4>Supporter</h4>
+          <p>Stay connected, spread awareness, and contribute through donations, promotion, or mentorship.</p>
+          <a href="Contactus.html" class="Button">Show Your Support</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2025 Community Service Club | All rights reserved</p>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">&#8593;</button>
+
+  <!-- External JavaScript -->
+  <script src="./javascript/navigation.js"></script>
+
+</body>
+</html>

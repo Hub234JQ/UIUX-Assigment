@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community Service Club - About Us</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet" />
+  <style>
+/* ===================== About Us: Description ===================== */
+    .content {
+      max-width: 1000px;
+      margin: auto;
+      padding: 2.5rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+  /* Title: About Us */
+    .content h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #006688;
+      text-align: center;
+    }
+  /* Section: Mission, What we do, Who can join, etc */
+    .content h3 {
+      margin-top: 2rem;
+      color: #006688;
+      font-weight: 700;
+      border-bottom: 2px solid #006688;
+    }
+    .content p {
+      font-size: 1.1rem;
+    }
+    .content ul {
+      padding-left: 2rem;
+      font-size: 1.1rem;
+    }
+    .content li {
+      margin-bottom: 0.6rem;
+    }
+
+/* ===================== Founder ===================== */
+    .founder_container {
+      display: flex; /*To make it row*/
+      gap: 4rem; 
+      flex-wrap: wrap; /* When in mobile. It go into column*/
+      justify-content: center; 
+      margin-top: 1rem;
+    }
+    .founder {
+      text-align: center; max-width: 200px;
+    }
+    .founder img {
+      width: 100%; 
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .founder h4 {
+      margin-top: 1rem;
+    }
+    /* Mobile Responsiveness */
+    @media (max-width: 576px) {
+      .content {margin: 1rem;}
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar -->
+  <header class="navbar">
+    <!--Logo -->
+    <a href="index.html"><img src="./Img/logo.png" width="120px" class="rounded-logo" alt="Community Service Club Logo"></a>
+    <!-- Invisible: Hamburger menu -->
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Event.html">Events</a></li>
+      <li><a href="Aboutus.html">About Us</a></li>
+      <li><a href="Contactus.html">Contact Us</a></li>
+      <li><a href="SignUp.html" class="Signup">Sign Up</a></li>
+    </ul>
+  </header>
+
+  <!-- Main Content -->
+  <div class="content">
+    <h2>About Us</h2>
+      <div class="founder_container">
+        <!-- Jun Qi -->
+        <div class="founder">
+          <img src="./Img/junqi.jpg" alt="Co-Founder 1" style="object-fit: cover; height: 200px;">
+          <h4>Jun Qi</h4>
+          <p>Vice President & Co-Founder of CCS</p>
+        </div>
+
+        <!-- Brandon -->
+        <div class="founder">
+          <img src="./Img/brandon.jpg" alt="Co-Founder 2">
+          <h4>Brandon</h4>
+          <p>Vice President & Co-Founder of CCS</p>
+        </div>
+      </div>
+
+    <h3>Our Mission</h3>
+    <p>The <strong>Community Service Club</strong> is dedicated to building a culture of giving back. Our members take pride in supporting local communities, organizing service projects, and promoting social responsibility.</p>
+    <br>
+    <p>We aim to empower students to make a positive difference in society by providing opportunities to contribute meaningfully through volunteering and service-learning initiatives.</p>
+
+    <h3>What We Do</h3>
+    <p>From food drives and environmental clean-ups to elderly home visits and educational outreach, our club is involved in a diverse range of projects that foster community well-being.</p>
+
+    <h3>Who Can Join?</h3>
+    <p>Any student with a heart to serve! Whether you’re passionate about helping others or just exploring ways to give back, we welcome you to be part of our community.</p>
+
+    <h3>Our Core Values</h3>
+    <ul>
+      <li>Compassion – caring deeply for others</li>
+      <li>Commitment – staying dedicated to service</li>
+      <li>Integrity – doing what’s right, even when no one is watching</li>
+      <li>Teamwork – collaborating to create greater impact</li>
+      <li>Responsibility – owning our actions and outcomes</li>
+    </ul>
+
+    <h3>Get Involved</h3>
+    <p>We host regular meetings, workshops, and hands-on projects throughout the academic year. Stay updated through our Events page or reach out via our Contact page to learn how you can contribute.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Community Service Club | All rights reserved</p>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">&#8593;</button>
+
+  <script src="./javascript/navigation.js"></script>
+</body>
+</html>
