@@ -192,7 +192,30 @@
         }
 
 
-    </style>
+    
+        /* Responsive fixes */
+        #cardContainer{ display: block; max-width: 1200px; margin: 30px auto; padding: 0 1.25rem; }
+        .card{ height: auto; min-height: 500px; }
+        .card-img-top{ object-fit: cover; }
+        .btn{ width: auto; align-self: flex-start; }
+        #mainText{ font-size: clamp(40px, 10vw, 80px); text-align: center; }
+        #tableDiv{ padding: 0 1.25rem; overflow-x: auto; }
+        table, #eventHeader{ width: min(1000px, 100%); }
+        #eventHeader{ font-size: clamp(28px, 6vw, 40px); }
+        @media (max-width: 600px){
+          .eventDesc{ margin: 30px 1.25rem; font-size: 17px; }
+          #eventHead{ font-size: 36px; }
+          .card{ min-height: 0; }
+          .card-img-top{ height: 220px; }
+          thead{ display: none; }
+          table, tbody, tr, td{ display: block; width: 100%; }
+          tr{ border-bottom: 1px solid #ddd; padding: 8px 0; }
+          td{ border: 0; padding: 2px 14px; }
+          td:nth-child(1){ font-weight: 700; color: #004466; }
+          td:nth-child(2){ font-weight: 600; }
+          td:nth-child(3){ font-size: 14px; color: #555; }
+        }
+</style>
 </head>
 <body>
   <header class="navbar">
@@ -223,7 +246,7 @@
   <h1 class="eventDesc" id="eventHead">Our events</h1>
     <p class="eventDesc">
       Our events are all about helping others, making new friends, and having fun. 
-      Whether it NDP, Purple Parade or CNY celebration. 
+      Whether it’s NDP, Purple Parade or CNY celebration. 
       You will belong!
     </p>
 <div id="cardContainer">
@@ -231,7 +254,7 @@
   <!--Event1-->
     <div class="col-md-4 animate-on-scroll">
         <div class="card" style="width: 100%;">
-        <img src="./Img/2.png" class="card-img-top" alt="...">
+        <img src="./Img/2.png" class="card-img-top" alt="">
         <div class="card-body">
             <h5 class="card-title">Helping Grow Trees</h5>
             <p class="card-text">Join us as we plant and nurture trees in local parks and neighborhoods, contributing to a greener and healthier environment for all.</p>
@@ -242,7 +265,7 @@
 <!--Event2-->
     <div class="col-md-4 animate-on-scroll">
         <div class="card" style="width: 100%;">
-        <img src="./Img/ndp/joakim.jpg" class="card-img-top" alt="...">
+        <img src="./Img/ndp/joakim.jpg" class="card-img-top" alt="">
         <div class="card-body">
             <h5 class="card-title ">NDP Motivator Volunteer</h5>
             <p class="card-text">Becoming a NDP Motivator in NDP celebration at Singapore Padang. For committed person!</p>
@@ -253,7 +276,7 @@
 <!--Event3-->
     <div class="col-md-4 animate-on-scroll">
         <div class="card" style="width: 100%;">
-        <img src="./Img/purpleparade/group_pic.jpg" class="card-img-top" alt="...">
+        <img src="./Img/purpleparade/group_pic.jpg" class="card-img-top" alt="">
         <div class="card-body">
             <h5 class="card-title">Purple Parade</h5>
             <p class="card-text">Promoting inclusion and mental wellness through community celebration.</p>
@@ -264,7 +287,7 @@
 <!--Event4-->
     <div class="col-md-4 animate-on-scroll">
         <div class="card" style="width: 100%;">
-        <img src="./Img/chinese_new_year.jpg" class="card-img-top" alt="...">
+        <img src="./Img/chinese_new_year.jpg" class="card-img-top" alt="">
         <div class="card-body">
             <h5 class="card-title">Chinese New Year Drive</h5>
             <p class="card-text">Distributing festive care packs and food to the needy.</p>
@@ -275,7 +298,7 @@
 <!--Event5-->
     <div class="col-md-4 animate-on-scroll">
         <div class="card" style="width: 100%;">
-        <img src="./Img/beach.jpg" class="card-img-top" alt="...">
+        <img src="./Img/beach.jpg" class="card-img-top" alt="">
         <div class="card-body">
             <h5 class="card-title">Beach Cleanup Day</h5>
             <p class="card-text">Join us in removing litter and debris from our local beaches to protect marine life and keep our coastline beautiful.</p>
@@ -286,7 +309,7 @@
 <!--Event6-->
     <div class="col-md-4 animate-on-scroll">
         <div class="card" style="width: 100%;">
-        <img src="./Img/4.png" class="card-img-top" alt="...">
+        <img src="./Img/4.png" class="card-img-top" alt="">
         <div class="card-body">
             <h5 class="card-title">Elderly Home Visits</h5>
             <p class="card-text">Spending meaningful time with seniors, offering companionship and support through social activities.</p>
@@ -309,39 +332,39 @@
       </tr>
     </thead>
     <tbody>
-      <tr onclick="window.location.href='Event.html#ndp';"  role="button">
+      <tr onclick="window.location.href='./eventpage/Event_NDP.html';" role="link" tabindex="0">
         <td>9 August 2025</td>
         <td>NDP Motivator Volunteer</td>
         <td>Padang</td>
         <td>Becoming a NDP Motivator in NDP celebration at Singapore Padang.</td>
       </tr>
-      <tr onclick="window.location.href='Event.html#purpleparade';" role="button">
+      <tr onclick="window.location.href='./eventpage/Event_PurpleParade.html';" role="link" tabindex="0">
         <td>18 October 2025</td>
         <td>Purple Parade</td>
         <td>City Center Park</td>
         <td>Promote inclusion and mental wellness through community celebration.</td>
       </tr>
-      <tr onclick="window.location.href='Event.html#cny';" role="button">
+      <tr onclick="window.location.href='./eventpage/Event_Chinese_New_Year.html';" role="link" tabindex="0">
         <td>25 January 2025</td>
         <td>Chinese New Year Festive Drive</td>
         <td>Community Service Office</td>
         <td>Distribute festive care packs and food to underprivileged families.</td>
       </tr>
-      <tr onclick="window.location.href='Event.html#clean-up';" " role="button">
+      <tr onclick="window.location.href='./eventpage/Event_Beach.html';" role="link" tabindex="0">
         <td>12 March 2025</td>
         <td>Community Clean-Up</td>
         <td>SP Campus & Nearby Estates</td>
         <td>Organizing regular clean-up sessions to promote a greener, cleaner environment.</td>
       </tr>
-      <tr onclick="window.location.href='Event.html#elderly-visit';" role="button">
+      <tr onclick="window.location.href='./eventpage/Event_Elderly.html';" role="link" tabindex="0">
         <td>10 August 2025</td>
         <td>Elderly Home Visits</td>
         <td>Local Elderly Homes</td>
         <td>Spending meaningful time with seniors through companionship and activities.</td>
       </tr>
-      <tr onclick="window.location.href='Event.html#study-buddies';" role="button">
+      <tr onclick="window.location.href='./eventpage/Event_Greenery.html';" role="link" tabindex="0">
         <td>13 Sep 2025</td>
-        <td>Helping Green grow</td>
+        <td>Helping Grow Trees</td>
         <td>Outdoor</td>
         <td>No gardening experience? No problem! Our friendly facilitators will guide you step-by-step. All you need is enthusiasm, a love for the outdoors, and a desire to make a positive impact.</td>
       </tr>

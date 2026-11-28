@@ -181,24 +181,24 @@
         var response = localStorage.getItem("submission")
         response = JSON.parse(response)
 
+        if (!response) return
+        var esc = function(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] }) }
+        var row = function(label, value){ return "<label>" + label + "</label><div class='box'>" + (esc(value) || "&mdash;") + "</div>" }
+
         if (response.formName === "Signup"){
-            var content = "<div id='responseBox'><h3 id='responseTitle'>Signup Response Form</h3>" + "<hr>" + 
-                "<label>Name: </label><div class='box'>" + response.name + "</div>" + 
-                "<label>year: </label><div class='box'>" + response.year + "</div>" +
-                "<label>Email: </label><div class='box'>" + response.email + "</div>" + 
-                "<label>phone: </label><div class='box'>" + response.phone + "</div>" + 
-                "<label>subgroup: </label><div class='box'>" + response.subgroup + "</div>" +
-                "<label>role: </label><div class='box'>" + response.role + "</div></div>" 
+            var content = "<div id='responseBox'><h3 id='responseTitle'>Sign Up Response</h3><hr>" +
+                row("Name", response.name) + row("Course", response.course) + row("Year", response.year) +
+                row("Email", response.email) + row("Phone number", response.phone) +
+                row("Subgroups", (response.subgroup || []).join(", ")) +
+                row("Role", response.role === "subcom" ? "Subcom" : "Member") +
+                (response.role === "subcom" ? row("Reason for joining", response.message) : "") + "</div>"
         }
 
         else{
-            var content = "<div id='responseBox'><h3 id='responseTitle'>Contact Us Form</h3>" + "<hr>" + 
-                "<label>Name: </label><div class='box'>" + response.name + "</div>" + 
-                "<label>Email: </label><div class='box'>" + response.email + "</div>" + 
-                "<label>Phone Number: </label><div class='box'>" + response.phone + "</div>" +
-                "<label>Reason for contact: </label><div class='box'>" + response.reason + "</div>" + 
-                "<label>Message: </label><div class='box'>" + response.message + "</div>" +
-                "<label>Contact method: </label><div class='box'>" + response.method + "</div></div>" 
+            var content = "<div id='responseBox'><h3 id='responseTitle'>Contact Us Response</h3><hr>" +
+                row("Name", response.name) + row("Email", response.email) + row("Phone number", response.phone) +
+                row("Reason for contact", response.reason) + row("Message", response.message) +
+                row("Preferred contact method", response.method) + "</div>"
         }
         responseHolder.innerHTML = content  
         responseHolder.classList.add("animationToAdd")
@@ -212,6 +212,12 @@
         animation-name: fadeIn;
         animation-duration: 1s;
     }
-  </style>
+  
+        /* Responsive fixes */
+        #notification{ max-width: calc(100% - 2rem); height: auto; min-height: 420px; box-sizing: border-box; }
+        #responseBox{ max-width: calc(100% - 2rem); padding: 2px 16px; box-sizing: border-box; }
+        .box{ width: min(600px, 100%); box-sizing: border-box; overflow-wrap: anywhere; }
+        label, hr{ width: min(600px, 100%); }
+</style>
 </body>
 </html>

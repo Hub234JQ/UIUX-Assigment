@@ -23,7 +23,7 @@ form{
     flex-direction: column;
     box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.3);
     background-color: whitesmoke;
-    width: fit-content;
+    width: min(860px, 100%);
     margin: 0px auto;
     align-items: center;
     border-radius: 10px;
@@ -135,7 +135,19 @@ input[type="submit"]:hover{
   }
 
 
-  </style>
+  
+/* Responsive fixes */
+fieldset{ width: 100%; max-width: 800px; box-sizing: border-box; margin: 10px 0; }
+.group{ display: block; }
+input[type="text"],input[type="email"],input[type="tel"],select,textarea{ width: 100%; max-width: 700px; box-sizing: border-box; }
+textarea{ height: auto; }
+#heading{ font-size: clamp(36px, 8vw, 60px); }
+input[type="submit"]{ margin: 10px 0 24px; }
+@media (max-width: 600px){
+  body > div[style]{ padding: 1rem !important; }
+  form{ padding: 0 12px; }
+}
+</style>
 </head>
 <body>
   <!-- Navbar -->
@@ -171,12 +183,12 @@ input[type="submit"]:hover{
         <select name="course" id="course" required>
           <option value="Applied AI">Applied AI</option>
           <option value="Cybersecurity">Cybersecurity</option>
-          <option value="Accountancy & Fianance">Accountancy & Finance</option>
+          <option value="Accountancy & Finance">Accountancy & Finance</option>
         </select>
       </div>
     <!--Year-->
       <div class="group">
-        <label>Your are currently in year:<span style="color: red;">*</span></label><br>
+        <label>You are currently in year:<span style="color: red;">*</span></label><br>
         <input type="radio" id="year1" name="year" value="1">
         <label for="year1">1</label><br>
         <input type="radio" id="year2" name="year" value="2" required>
@@ -192,7 +204,7 @@ input[type="submit"]:hover{
         <h2>Contact Info</h2>
          <div class="group"> 
           <label for="email">Email</label><span style="color: red;">*</span><br>
-          <input name="email" type="email" id="email" placeholder="e.g. example.gmail.com" required>
+          <input name="email" type="email" id="email" placeholder="e.g. example@gmail.com" required>
         </div>
         <div class="group">
           <label for="phone">Phone Number</label><span style="color: red;">*</span><br>
@@ -203,14 +215,14 @@ input[type="submit"]:hover{
       <!--MEMBER DETAILS-->
       <fieldset>
         <h2>Roles</h2>
-        <label>&nbsp Which subgroup would you like to join</label><span style="color: red;">*</span><br>
+        <label>Which subgroup would you like to join?</label><span style="color: red;">*</span><br>
         <div id="checkgrp">
         <div class="community"><input type="checkbox" name="subgroup" id="outreach" value="Outreach community"><label for="outreach">Outreach community</label></div>
         <div class="community"><input type="checkbox" name="subgroup" id="media" value="Media community"><label for="media">Media community</label></div>
         <div class="community"><input type="checkbox" name="subgroup" id="eventplans" value="Planning community"><label for="eventplans">Planning community</label></div>
         <div class="community"><input type="checkbox" name="subgroup" id="awareness" value="Awareness community"><label for="awareness">Awareness community</label></div>
-        <div class="community"><input type="checkbox" name="subgroup" id="engagement" value="Eagagement community"><label for="engagement">Engagement community</label></div>
-        <div class="community"><input type="checkbox" name="subgroup" id="fundraising" value="Fundraising community"><label for="fundraising">Fundraising Community</label></div>
+        <div class="community"><input type="checkbox" name="subgroup" id="engagement" value="Engagement community"><label for="engagement">Engagement community</label></div>
+        <div class="community"><input type="checkbox" name="subgroup" id="fundraising" value="Fundraising community"><label for="fundraising">Fundraising community</label></div>
         </div>
 
         <div class="group">
@@ -243,11 +255,11 @@ input[type="submit"]:hover{
       var reason = document.getElementById("reason")
       if(butn.value === "subcom"){
         reason.style.display = "block"
-        reason.required = true
+        document.getElementById("message").required = true
       }
       else{
         reason.style.display = "none"
-        reason.required = false
+        document.getElementById("message").required = false
       }
 
     }
@@ -270,7 +282,8 @@ input[type="submit"]:hover{
         email:form.email.value,
         phone:form.phone.value,
         subgroup:subgroupLst,
-        role:form.role.value        
+        role:form.role.value,
+        message:form.message.value
       }
 
       localStorage.setItem("submission",JSON.stringify(data))
